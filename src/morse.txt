@@ -1,0 +1,139 @@
+*
+e
+i
+s
+h
+NULL
+NULL
+v
+NULL
+NULL
+u
+f
+NULL
+NULL
+NULL
+a
+r
+l
+NULL
+NULL
+NULL
+w
+p
+NULL
+NULL
+j
+NULL
+NULL
+t
+n
+d
+b
+NULL
+NULL
+x
+NULL
+NULL
+k
+c
+NULL
+NULL
+y
+NULL
+NULL
+m
+g
+z
+NULL
+NULL
+q
+NULL
+NULL
+o
+NULL
+NULL
+
+static class Node{
+        String data;
+        String key;
+        Node left;
+        Node right;
+
+        public Node(String data){
+            this.data = data;
+            this.left = null;
+            this.right = null;
+        }
+        public String toString(){
+            return data;
+        }
+    }
+
+    public static class MorsecodeTree{
+        Node root;
+        //method to insert string into tree
+        public void insert (String key, String data){
+            Node current = root;
+            for (char symbol : key.toCharArray()) {
+                if (symbol == '.') {
+                    if (current.left == null) {
+                        current.left = new Node(null);
+                    }
+                    current = current.left; // Move left for dot
+                } else if (symbol == '-') {
+                    if (current.right == null) {
+                        current.right = new Node(null);
+                    }
+                    current = current.right; // Move right for dash
+                }
+            }
+            current.data = key.charAt(0);
+        }
+        public void inOrder(Node current){
+            if(current != null){
+                inOrder(current.left);
+                System.out.println(current.data + " ");
+                inOrder(current.right);
+            }
+        }
+        //public String encode(String word){}
+        public String decode(String morse){
+            StringBuilder decodedMessage = new StringBuilder();
+            String[] codes = morse.trim().split(" ");
+
+            for (String code : codes) {
+                Node current = root;
+                for (char symbol : code.toCharArray()) {
+                    if (symbol == '.') {
+                        current = current.left;
+                    } else if (symbol == '-') {
+                        current = current.right;
+                    }
+                }
+                if (current != null && current.data != null) {
+                    decodedMessage.append(current.data);
+                }
+                decodedMessage.append(" ");
+            }
+            return decodedMessage.toString().trim();
+        }
+    }
+
+    public static void main(String[] args){
+        File file = new File("/Users/willvanwinkle/IdeaProjects/Assignment6-3305/src/morse.txt");
+        MorsecodeTree morse = new MorsecodeTree();
+        int key = 0;
+        try{
+            Scanner scan = new Scanner(file);
+            while(scan.hasNext()){
+                morse.insert(key, scan.next());
+                key++;
+            }
+        } catch(FileNotFoundException e){System.out.println(e);}
+
+        //morse.inOrder(morse.root);
+
+        System.out.println(morse.decode("...---..."));
+    }
+
